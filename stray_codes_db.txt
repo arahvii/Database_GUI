@@ -1,0 +1,59 @@
+ADD COLUMN PasswordHash VARCHAR(128) NULL;
+
+GRANT ALL PRIVILEGES ON *.* TO 'root'@'DESKTOP-RSB4UHP' IDENTIFIED BY 'LadyLoki@4ever';
+
+FLUSH PRIVILEGES;
+
+ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'Your_Correct_Password';
+FLUSH PRIVILEGES;
+
+# 1. Revoke and Re-Grant Global ALL PRIVILEGES
+REVOKE ALL PRIVILEGES ON *.* FROM 'Lyka_Yoshimura'@'%';
+GRANT ALL PRIVILEGES ON *.* TO 'Lyka_Yoshimura'@'%' WITH GRANT OPTION;
+
+# 2. Grant Database-Specific ALL PRIVILEGES
+GRANT ALL PRIVILEGES ON regsystem.* TO 'Lyka_Yoshimura'@'%' WITH GRANT OPTION;
+
+# 3. Apply changes
+FLUSH PRIVILEGES;
+
+INSERT INTO users (id, first_name, last_name, email, password_hash, date_added)
+VALUES (
+    'Bridget Nazi',  -- Mismatched: Should be ID or first name, but is a full name
+    'bsarahazi@gmail.com',
+    '$72a86a01900bff...' (Hashed Password)
+    NOW()
+);
+
+SELECT Host, User, plugin
+FROM mysql.user
+WHERE User = 'root';
+
+INSERT INTO users (first_name, last_name, email, password_hash, date_added)
+VALUES (
+    'Bridget', -- 1. First Name
+    'Nazi',    -- 2. Last Name
+    'bsarahazi@gmail.com', -- 3. Email
+    '$72a86a01900bff...', -- 4. Hashed Password
+    NOW() -- 5. Date Added
+);
+
+
+CREATE TABLE Users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
+    password_hash VARCHAR(128) NOT NULL,
+    date_added DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+
+INSERT INTO users (name, email, password_hash, date_added)
+VALUES (
+    'Test Admin',
+    'admin@myapp.com',
+    'pbkdf2:sha256:600000$hQxK1zJ2vS5yM8t9pG4wR3lL0oI7uE4aA3fC2bY1dZ0eF9...', -- PASTE YOUR HASH HERE
+    NOW()
+);
+
